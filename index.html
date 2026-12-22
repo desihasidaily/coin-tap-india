@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Capybara Combat</title>
+<title>Capybara Combat — Live Beta</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -57,11 +57,11 @@ nav button.on{background:#ffffff14;color:#fff}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;background:#fff;color:#111;font-weight:800;padding:11px 16px;border-radius:12px;z-index:10;max-width:90%;text-align:center;box-shadow:0 10px 30px #0009}
 .warn{color:#ffd27e;font-size:13px;line-height:1.55}
 .ref{word-break:break-all;background:#0006;padding:10px;border-radius:10px;font-size:12px;color:var(--mut);margin-top:10px}
-h2{margin:8px 0}.sub{color:var(--mut);font-size:14px}
+.liveBadge{display:inline-block;background:#35d07f;color:#04150a;font-size:11px;font-weight:900;letter-spacing:.08em;border-radius:99px;padding:3px 9px;margin-top:4px}.starsCard{border:2px solid var(--gold);background:linear-gradient(145deg,#f5b81e2e,#7c3aed2e);box-shadow:0 16px 40px #f5b81e2b}.starsGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.starItem{background:#0006;border:1px solid #f5b81e55;border-radius:14px;padding:12px;text-align:center}.starItem b{display:block}.starItem span{color:var(--gold2);font-weight:900}h2{margin:8px 0}.sub{color:var(--mut);font-size:14px}
 </style></head><body>
 
 <div class="top">
-  <div class="user"><div class="avatar">🦫</div><div><div id="uname">Capybara CEO</div><div class="league" id="leagueTop">🥉 Bronze ›</div><div class="league">👥 <span class="sbCount">…</span> players joined</div></div></div>
+  <div class="user"><div class="avatar">🦫</div><div><div id="uname">Capybara CEO</div><div class="league" id="leagueTop">🥉 Bronze ›</div><div class="league">👥 <span class="sbCount">…</span> players joined</div><span class="liveBadge">LIVE BETA</span></div></div>
   <div style="font-size:22px">⚙️</div>
 </div>
 
@@ -72,6 +72,7 @@ h2{margin:8px 0}.sub{color:var(--mut);font-size:14px}
     <div class="stat"><small>Coins to level up</small><b id="toNext">5K</b></div>
     <div class="stat"><small>Profit per hour</small><b>🪙 <span id="pph">0</span></b></div>
   </div>
+  <div class="card starsCard"><h3>⭐ TELEGRAM STARS SHOP</h3><p><b>Boosters and VIP perks use Telegram Stars.</b> Power up your taps, energy and profit — paid only through Telegram's official Stars checkout.</p><div class="starsGrid"><div class="starItem"><b>👆 2x Tap Booster</b><span>⭐ 50</span></div><div class="starItem"><b>⚡ Energy Pack</b><span>⭐ 25</span></div><div class="starItem"><b>📈 Profit Boost</b><span>⭐ 100</span></div><div class="starItem"><b>👑 VIP Badge</b><span>⭐ 150</span></div></div><p><b>Live Beta:</b> official Stars checkout is being connected. No Stars are charged until Telegram shows its official payment sheet. Never pay anyone outside Telegram. Stars buy in-game items only; no cash, crypto or earnings are promised.</p><button class="act" onclick="go('boost')">⭐ Open Stars Boosters</button></div>
   <div class="balance"><div class="amt"><span>🪙</span> <span id="bal" style="color:#fff">0</span></div></div>
   <div class="prog"><i id="lprog" style="width:0%"></i></div>
   <div class="lrow"><span id="lcur">Bronze</span><span>Level <b id="lvl">1</b>/11</span><span id="lnext">Silver</span></div>
@@ -94,7 +95,7 @@ h2{margin:8px 0}.sub{color:var(--mut);font-size:14px}
 <!-- FRIENDS -->
 <section class="page" id="p-friends">
   <h2>👥 Friends</h2><p class="sub">Invite friends and grow your capybara army together.</p>
-  <div class="card"><h3>🎁 Invite bonus</h3><p>When the referral system is live, you and your friend both get <b>🪙 5,000</b> — and <b>🪙 25,000</b> if they have Telegram Premium.</p>
+  <div class="card"><h3>🎁 Invite bonus</h3><p>When referral rewards open, you and your friend both get <b>🪙 5,000</b> — and <b>🪙 25,000</b> if they have Telegram Premium.</p>
   <button class="act" id="invite">Invite a friend</button><div class="ref" id="reflink"></div></div>
   <div class="card"><h3>🏆 Leaderboard</h3><p>Live global leaderboard • 👥 <span class="sbCount">…</span> players joined</p><ol id="board" style="line-height:2;margin:0;padding-left:20px"></ol></div>
 </section>
@@ -110,13 +111,14 @@ h2{margin:8px 0}.sub{color:var(--mut);font-size:14px}
 <section class="page" id="p-boost">
   <h2>🚀 Boosts</h2><p class="sub">Your balance: 🪙 <b class="bal2">0</b></p>
   <div id="boosts"></div>
-  <div class="card"><h3>⭐ Telegram Stars booster</h3><p>Coming soon: pay with Telegram Stars inside Telegram only. <b>Never pay anyone outside Telegram.</b></p><button class="act ghost" id="starsBtn">⭐ Buy with Stars (Soon)</button></div>
+  <div class="card starsCard"><h3>⭐ TELEGRAM STARS BOOSTERS</h3><p><b>Pay with Telegram Stars inside Telegram only.</b> Live Beta: official Stars checkout is being connected, so no Stars are charged yet. <b>Never pay anyone outside Telegram.</b></p><div class="starsGrid"><div class="starItem"><b>👆 2x Tap Booster</b><span>⭐ 50</span></div><div class="starItem"><b>⚡ Energy Pack</b><span>⭐ 25</span></div><div class="starItem"><b>📈 Profit Boost</b><span>⭐ 100</span></div><div class="starItem"><b>👑 VIP Badge</b><span>⭐ 150</span></div></div><button class="act starsBuy" data-item="2x Tap Booster" data-price="50">⭐ 2x Tap Booster — 50 Stars</button><button class="act ghost starsBuy" data-item="Energy Pack" data-price="25" style="margin-top:9px">⭐ Energy Pack — 25 Stars</button><button class="act ghost starsBuy" data-item="Profit Boost" data-price="100" style="margin-top:9px">⭐ Profit Boost — 100 Stars</button><button class="act ghost starsBuy" data-item="VIP Badge" data-price="150" style="margin-top:9px">⭐ VIP Badge — 150 Stars</button></div>
 </section>
 
 <!-- INFO -->
 <section class="page" id="p-info">
   <h2>🪂 Airdrop / Info</h2>
   <div class="card"><p class="warn">⚠️ <b>Honest note:</b> coins in Capybara Combat are <b>game points only</b>. No crypto, cash, token or earnings are promised or guaranteed. If a real reward program ever launches, it will be announced inside this bot only.</p>
+  <p class="warn">⭐ <b>Telegram Stars:</b> Stars are only for in-game boosters and VIP items through Telegram's official checkout when it opens in Live Beta. Stars do not create cash, crypto or guaranteed earnings.</p>
   <p class="warn">🛡️ Beware scammers: we will <b>never</b> ask for your wallet seed phrase, password, or payment outside Telegram. Anyone asking is a scammer — block them.</p></div>
   <div class="card"><h3>How to play</h3><p>1️⃣ Tap the capybara to earn coins.<br>2️⃣ Buy Mine cards to raise profit per hour.<br>3️⃣ Find the daily combo, do tasks, invite friends.<br>4️⃣ Climb the leagues: Bronze → Grandmaster.</p></div>
 </section>
@@ -265,7 +267,7 @@ function renderBoard(){const name=tg?.initDataUnsafe?.user?.first_name||'You';
   const rows=[[name,s.bal]].sort((a,b)=>b[1]-a[1]);
   $('board').innerHTML=rows.map(r=>`<li>${escHtml(r[0])} — 🪙 ${fmt(r[1])}</li>`).join('')}
 $('capy').addEventListener('pointerdown',e=>{
-  if(s.energy<1){alertM('⚡ Energy khatam! Thodi der me refill hoga, ya Boost se free refill lo.');return}
+  if(s.energy<1){alertM('⚡ Out of energy! It refills over time, or use a free refill in Boosts.');return}
   s.energy--;s.taps++;s.bal+=perTap();tg?.HapticFeedback?.impactOccurred('light');
   const f=document.createElement('div');f.className='float';f.textContent='+'+perTap();
   f.style.left=(e.clientX-14)+'px';f.style.top=(e.clientY-30)+'px';document.body.appendChild(f);
@@ -279,9 +281,9 @@ setInterval(()=>{ // passive income + energy
 const uid=tg?.initDataUnsafe?.user?.id||'guest';
 const refUrl='https://t.me/coin_tap_india_bot?start=ref_'+uid;
 $('reflink').textContent=refUrl;
-function invite(){const link='https://t.me/share/url?url='+encodeURIComponent(refUrl)+'&text='+encodeURIComponent('🦫 Capybara Combat khelo mere saath! Tap karo, cards kharido, league me upar jao!');tg?.openTelegramLink?tg.openTelegramLink(link):window.open(link)}
+function invite(){const link='https://t.me/share/url?url='+encodeURIComponent(refUrl)+'&text='+encodeURIComponent('🦫 Play Capybara Combat with me! Tap, buy cards and climb the leagues!');tg?.openTelegramLink?tg.openTelegramLink(link):window.open(link)}
 $('invite').onclick=invite;
-$('starsBtn').onclick=()=>alertM('⭐ Stars booster jald ayega. Abhi koi payment mat karo.');
+document.querySelectorAll('.starsBuy').forEach(b=>b.onclick=()=>alertM('⭐ '+b.dataset.item+' — '+b.dataset.price+' Telegram Stars\n\nLive Beta: official Telegram Stars checkout is being connected. No Stars have been charged. Never pay anyone outside Telegram.'));
 window.go=p=>{document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));render();window.scrollTo(0,0)};
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));
