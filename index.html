@@ -21,12 +21,12 @@ let s=JSON.parse(localStorage.getItem('cti')||'{"score":0,"energy":500,"last":Da
 s.energy=Math.min(500,s.energy+Math.floor((Date.now()-s.last)/1000));
 const $=id=>document.getElementById(id);
 function level(){return Math.floor(Math.sqrt(s.score/1000))+1}
-function render(){$('score').textContent=s.score.toLocaleString();$('level').textContent=level();$('perTap').textContent=level();$('energy').textContent=s.energy;$('fill').style.width=(s.energy/5)+'%';
+function render(){$('score').textContent=s.score.toLocaleString();$('level').textContent=level();$('perTap').textContent=level()*5;$('energy').textContent=s.energy;$('fill').style.width=(s.energy/5)+'%';
 let name=tg?.initDataUnsafe?.user?.first_name||'You';let rows=[[name,s.score],['Player A',12500],['Player B',8200],['Player C',4100]].sort((a,b)=>b[1]-a[1]);
 $('board').innerHTML=rows.map(r=>`<li>${r[0]} — ${r[1].toLocaleString()}</li>`).join('');
 localStorage.setItem('cti',JSON.stringify({...s,last:Date.now()}))}
 $('coin').onclick=e=>{if(s.energy<=0){tg?.showAlert?tg.showAlert('Energy khatam! Thodi der me refill hoga.'):alert('Energy empty');return}
-s.energy--;s.score+=level();tg?.HapticFeedback?.impactOccurred('light');
+s.energy--;s.score+=level()*5;tg?.HapticFeedback?.impactOccurred('light');
 let f=document.createElement('div');f.className='float';f.textContent='+'+level();f.style.left=e.clientX+'px';f.style.top=e.clientY+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),800);render()};
 setInterval(()=>{if(s.energy<500){s.energy++;render()}},1000);
 let uid=tg?.initDataUnsafe?.user?.id||'guest';let link='https://t.me/share/url?url='+encodeURIComponent(location.href+'?ref='+uid)+'&text='+encodeURIComponent('🪙 Coin Tap India khelo mere saath!');
