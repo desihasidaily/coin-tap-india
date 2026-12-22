@@ -1,37 +1,261 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Coin Tap India</title><script src="https://telegram.org/js/telegram-web-app.js"></script><style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(160deg,#0f172a,#312e81);color:#fff;min-height:100vh;text-align:center;padding:20px}
-h1{margin:8px}.sub{opacity:.8;font-size:14px}.score{font-size:42px;font-weight:800;margin:18px}
-#coin{width:210px;height:210px;border-radius:50%;border:8px solid #f59e0b;background:radial-gradient(circle at 35% 30%,#fde68a,#f59e0b 60%,#b45309);font-size:76px;cursor:pointer;box-shadow:0 18px 40px #0008;transition:transform .06s}#coin:active{transform:scale(.94)}
-.bar{height:14px;background:#ffffff2a;border-radius:99px;overflow:hidden;margin:18px auto;max-width:420px}#fill{height:100%;background:#22c55e;width:100%}
-.card{background:#ffffff14;border:1px solid #ffffff2a;border-radius:16px;padding:16px;margin:14px auto;max-width:460px;text-align:left}
-button.act{background:#f59e0b;border:0;padding:12px 18px;border-radius:12px;font-weight:700;cursor:pointer;width:100%;margin-top:8px}
-small{opacity:.75;line-height:1.5}li{margin:6px 0}.float{position:fixed;font-weight:800;color:#fde68a;pointer-events:none;animation:up .8s forwards}@keyframes up{to{transform:translateY(-70px);opacity:0}}
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Capybara Combat</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0b0f1a;--card:#1a2133;--card2:#232c44;--gold:#f5b81e;--gold2:#ffdf7e;--mut:#9aa7c2;--grn:#35d07f;--rad:18px}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 50% -10%,#2a3560 0,var(--bg) 60%);color:#fff;min-height:100vh;padding:14px 14px 96px;max-width:520px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center}
+.user{display:flex;gap:10px;align-items:center;font-weight:700}
+.avatar{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#8a5a33,#c98a4b);display:grid;place-items:center;font-size:22px}
+.league{color:var(--gold2);font-size:13px;font-weight:700}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px 0}
+.stat{background:var(--card);border:1px solid #ffffff14;border-radius:14px;padding:10px 6px;text-align:center}
+.stat small{color:var(--mut);display:block;font-size:11px}
+.stat b{font-size:15px}
+.balance{text-align:center;margin:10px 0 2px}
+.balance .amt{font-size:44px;font-weight:900;letter-spacing:.5px}
+.balance .amt span{color:var(--gold)}
+.prog{height:10px;background:#ffffff1c;border-radius:99px;overflow:hidden;margin:10px 4px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px;transition:width .3s}
+.lrow{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;margin:0 4px}
+#capyWrap{display:grid;place-items:center;margin:18px 0 6px}
+#capy{width:min(74vw,300px);height:min(74vw,300px);border-radius:50%;border:10px solid #ffffff14;background:radial-gradient(circle at 50% 35%,#3b4a78,#1a2133 70%);cursor:pointer;box-shadow:0 24px 50px #000a,inset 0 0 60px #f5b81e22;transition:transform .07s;padding:0}
+#capy:active{transform:scale(.95) rotate(-1deg)}
+#capy svg{width:86%;height:86%}
+.energyRow{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 6px;font-weight:800}
+.boostBtn{background:linear-gradient(135deg,var(--gold),#ff8a00);border:0;color:#231600;font-weight:900;padding:10px 16px;border-radius:12px;cursor:pointer}
+.card{background:var(--card);border:1px solid #ffffff12;border-radius:var(--rad);padding:16px;margin:12px 0}
+.card h3{margin:0 0 6px}.card p{color:var(--mut);margin:4px 0 10px;font-size:14px;line-height:1.45}
+.act{width:100%;background:linear-gradient(135deg,var(--gold),#ff8a00);border:0;color:#231600;font-weight:900;padding:13px;border-radius:12px;cursor:pointer;font-size:15px}
+.act:disabled{opacity:.45}
+.ghost{background:var(--card2);color:#fff}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.tabs button{flex:0 0 auto;background:var(--card);color:var(--mut);border:1px solid #ffffff14;padding:9px 14px;border-radius:99px;font-weight:800;cursor:pointer}
+.tabs button.on{background:var(--gold);color:#231600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mine{background:var(--card);border:1px solid #ffffff12;border-radius:16px;padding:14px;position:relative}
+.mine .ic{font-size:34px}.mine h4{margin:8px 0 2px;font-size:15px}
+.mine small{color:var(--mut);display:block;line-height:1.5}
+.mine .buy{margin-top:10px;width:100%;background:var(--card2);color:#fff;border:1px solid #ffffff1c;padding:10px;border-radius:10px;font-weight:800;cursor:pointer}
+.mine .buy:disabled{opacity:.4}
+.mine.combo{outline:2px solid var(--grn)}
+.badge{position:absolute;top:10px;right:10px;background:var(--grn);color:#062b18;font-size:10px;font-weight:900;padding:3px 7px;border-radius:99px}
+.task{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid #ffffff12;border-radius:16px;padding:14px;margin:10px 0}
+.task .ic{font-size:28px}.task div{flex:1}.task b{display:block}.task small{color:var(--mut)}
+.task button{background:var(--gold);border:0;font-weight:900;padding:9px 14px;border-radius:10px;cursor:pointer}
+.task button:disabled{opacity:.45}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;width:min(500px,calc(100% - 20px));background:#141b2dee;backdrop-filter:blur(10px);border:1px solid #ffffff1c;border-radius:20px;display:grid;grid-template-columns:repeat(5,1fr);padding:8px;z-index:5}
+nav button{background:none;border:0;color:var(--mut);font-size:11px;font-weight:800;padding:6px 0;cursor:pointer;border-radius:12px}
+nav button span{display:block;font-size:20px}
+nav button.on{background:#ffffff14;color:#fff}
+.page{display:none}.page.on{display:block}
+.float{position:fixed;font-weight:900;font-size:24px;color:var(--gold2);pointer-events:none;animation:up .85s forwards;z-index:9;text-shadow:0 2px 8px #000}
+@keyframes up{to{transform:translateY(-90px);opacity:0}}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;background:#fff;color:#111;font-weight:800;padding:11px 16px;border-radius:12px;z-index:10;max-width:90%;text-align:center;box-shadow:0 10px 30px #0009}
+.warn{color:#ffd27e;font-size:13px;line-height:1.55}
+.ref{word-break:break-all;background:#0006;padding:10px;border-radius:10px;font-size:12px;color:var(--mut);margin-top:10px}
+h2{margin:8px 0}.sub{color:var(--mut);font-size:14px}
 </style></head><body>
-<h1>🪙 Coin Tap India</h1><div class="sub">Tap, level up, invite friends!</div>
-<div class="score"><span id="score">0</span> coins</div><div>Level <b id="level">1</b> • <span id="perTap">1</span>/tap • Energy <span id="energy">500</span>/500</div>
-<div class="bar"><div id="fill"></div></div>
-<button id="coin" aria-label="Tap coin">🪙</button>
-<div class="card"><b>⭐ Stars Booster</b><br><small>Coming soon via Telegram Stars: 2x tap power. Payment will be inside Telegram only — never pay anyone outside.</small><button class="act" id="boost">⭐ Buy 2x Booster (Soon)</button></div>
-<div class="card"><b>👥 Referral</b><br><small>Invite friends, both get +500 coins when referral system is live.</small><button class="act" id="invite">Invite Friends</button><div id="ref" style="word-break:break-all;margin-top:8px"></div></div>
-<div class="card"><b>🏆 Leaderboard (this device)</b><ol id="board"></ol></div>
-<div class="card"><small>⚠️ Coins are game points only. No crypto, cash, or earnings are promised. Beware scammers asking for wallet seed phrase / payment — never share.</small></div>
+
+<div class="top">
+  <div class="user"><div class="avatar">🦫</div><div><div id="uname">Capybara CEO</div><div class="league" id="leagueTop">🥉 Bronze ›</div></div></div>
+  <div style="font-size:22px">⚙️</div>
+</div>
+
+<!-- EXCHANGE / TAP -->
+<section class="page on" id="p-exchange">
+  <div class="stats">
+    <div class="stat"><small>Earn per tap</small><b>🪙 <span id="perTap">5</span></b></div>
+    <div class="stat"><small>Coins to level up</small><b id="toNext">5K</b></div>
+    <div class="stat"><small>Profit per hour</small><b>🪙 <span id="pph">0</span></b></div>
+  </div>
+  <div class="balance"><div class="amt"><span>🪙</span> <span id="bal" style="color:#fff">0</span></div></div>
+  <div class="prog"><i id="lprog" style="width:0%"></i></div>
+  <div class="lrow"><span id="lcur">Bronze</span><span>Level <b id="lvl">1</b>/11</span><span id="lnext">Silver</span></div>
+  <div id="capyWrap"><button id="capy" aria-label="Tap the capybara">
+    <svg viewBox="0 0 200 200"><ellipse cx="100" cy="118" rx="72" ry="58" fill="#a9743f"/><ellipse cx="100" cy="140" rx="46" ry="34" fill="#c98a4b"/><circle cx="58" cy="66" r="17" fill="#8a5a33"/><circle cx="142" cy="66" r="17" fill="#8a5a33"/><circle cx="58" cy="66" r="8" fill="#e8b98a"/><circle cx="142" cy="66" r="8" fill="#e8b98a"/><circle cx="74" cy="108" r="8" fill="#1c1208"/><circle cx="126" cy="108" r="8" fill="#1c1208"/><circle cx="77" cy="105" r="2.5" fill="#fff"/><circle cx="129" cy="105" r="2.5" fill="#fff"/><ellipse cx="100" cy="132" rx="15" ry="10" fill="#6e4423"/><path d="M100 142 q0 10 -12 12 M100 142 q0 10 12 12" stroke="#6e4423" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="52" cy="132" rx="12" ry="8" fill="#e88ca0" opacity=".65"/><ellipse cx="148" cy="132" rx="12" ry="8" fill="#e88ca0" opacity=".65"/><path d="M70 52 q30 -22 60 0" stroke="#f5b81e" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+  </button></div>
+  <div class="energyRow"><span>⚡ <span id="energy">500</span> / <span id="emax">500</span></span><button class="boostBtn" onclick="go('boost')">🚀 Boost</button></div>
+  <div class="prog"><i id="eprog" style="width:100%;background:linear-gradient(90deg,#35d07f,#b6ff5e)"></i></div>
+  <div class="card"><h3>🎁 Daily combo</h3><p>Find today's 3 combo cards in <b>Mine</b> and upgrade each one to win <b>🪙 25,000</b>. New combo every day!</p><p id="comboState"></p><button class="act" onclick="go('mine')">Go to Mine</button></div>
+</section>
+
+<!-- MINE -->
+<section class="page" id="p-mine">
+  <h2>⛏️ Mine</h2><p class="sub">Buy cards to earn profit per hour — even while you're away (up to 3 hours).</p>
+  <div class="stats"><div class="stat"><small>Balance</small><b>🪙 <span class="bal2">0</span></b></div><div class="stat"><small>Profit / hour</small><b>🪙 <span class="pph2">0</span></b></div><div class="stat"><small>Combo bonus</small><b>🪙 25K</b></div></div>
+  <div class="tabs" id="cats"></div>
+  <div class="grid" id="cards"></div>
+</section>
+
+<!-- FRIENDS -->
+<section class="page" id="p-friends">
+  <h2>👥 Friends</h2><p class="sub">Invite friends and grow your capybara army together.</p>
+  <div class="card"><h3>🎁 Invite bonus</h3><p>When the referral system is live, you and your friend both get <b>🪙 5,000</b> — and <b>🪙 25,000</b> if they have Telegram Premium.</p>
+  <button class="act" id="invite">Invite a friend</button><div class="ref" id="reflink"></div></div>
+  <div class="card"><h3>🏆 Leaderboard</h3><p>On this device for now — global leaderboard coming with the game server.</p><ol id="board" style="line-height:2;margin:0;padding-left:20px"></ol></div>
+</section>
+
+<!-- EARN / TASKS -->
+<section class="page" id="p-earn">
+  <h2>💰 Earn more coins</h2><p class="sub">Complete tasks, claim daily rewards.</p>
+  <div id="tasks"></div>
+  <div class="card"><h3>📅 Daily reward</h3><p id="dailyState"></p><button class="act" id="dailyBtn">Claim daily reward</button></div>
+</section>
+
+<!-- BOOST -->
+<section class="page" id="p-boost">
+  <h2>🚀 Boosts</h2><p class="sub">Your balance: 🪙 <b class="bal2">0</b></p>
+  <div id="boosts"></div>
+  <div class="card"><h3>⭐ Telegram Stars booster</h3><p>Coming soon: pay with Telegram Stars inside Telegram only. <b>Never pay anyone outside Telegram.</b></p><button class="act ghost" id="starsBtn">⭐ Buy with Stars (Soon)</button></div>
+</section>
+
+<!-- INFO -->
+<section class="page" id="p-info">
+  <h2>🪂 Airdrop / Info</h2>
+  <div class="card"><p class="warn">⚠️ <b>Honest note:</b> coins in Capybara Combat are <b>game points only</b>. No crypto, cash, token or earnings are promised or guaranteed. If a real reward program ever launches, it will be announced inside this bot only.</p>
+  <p class="warn">🛡️ Beware scammers: we will <b>never</b> ask for your wallet seed phrase, password, or payment outside Telegram. Anyone asking is a scammer — block them.</p></div>
+  <div class="card"><h3>How to play</h3><p>1️⃣ Tap the capybara to earn coins.<br>2️⃣ Buy Mine cards to raise profit per hour.<br>3️⃣ Find the daily combo, do tasks, invite friends.<br>4️⃣ Climb the leagues: Bronze → Grandmaster.</p></div>
+</section>
+
+<nav id="nav">
+  <button data-p="exchange" class="on"><span>🦫</span>Exchange</button>
+  <button data-p="mine"><span>⛏️</span>Mine</button>
+  <button data-p="friends"><span>👥</span>Friends</button>
+  <button data-p="earn"><span>💰</span>Earn</button>
+  <button data-p="info"><span>🪂</span>Airdrop</button>
+</nav>
+
 <script>
 const tg=window.Telegram?.WebApp; tg?.ready(); tg?.expand();
-let s=JSON.parse(localStorage.getItem('cti')||'{"score":0,"energy":500,"last":Date.now()}');
-s.energy=Math.min(500,s.energy+Math.floor((Date.now()-s.last)/1000));
 const $=id=>document.getElementById(id);
-function level(){return Math.floor(Math.sqrt(s.score/1000))+1}
-function render(){$('score').textContent=s.score.toLocaleString();$('level').textContent=level();$('perTap').textContent=level()*5;$('energy').textContent=s.energy;$('fill').style.width=(s.energy/5)+'%';
-let name=tg?.initDataUnsafe?.user?.first_name||'You';let rows=[[name,s.score],['Player A',12500],['Player B',8200],['Player C',4100]].sort((a,b)=>b[1]-a[1]);
-$('board').innerHTML=rows.map(r=>`<li>${r[0]} — ${r[1].toLocaleString()}</li>`).join('');
-localStorage.setItem('cti',JSON.stringify({...s,last:Date.now()}))}
-$('coin').onclick=e=>{if(s.energy<=0){tg?.showAlert?tg.showAlert('Energy khatam! Thodi der me refill hoga.'):alert('Energy empty');return}
-s.energy--;s.score+=level()*5;tg?.HapticFeedback?.impactOccurred('light');
-let f=document.createElement('div');f.className='float';f.textContent='+'+level();f.style.left=e.clientX+'px';f.style.top=e.clientY+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),800);render()};
-setInterval(()=>{if(s.energy<500){s.energy++;render()}},1000);
-let uid=tg?.initDataUnsafe?.user?.id||'guest';let link='https://t.me/share/url?url='+encodeURIComponent(location.href+'?ref='+uid)+'&text='+encodeURIComponent('🪙 Coin Tap India khelo mere saath!');
-$('ref').textContent=location.href+'?ref='+uid;
-$('invite').onclick=()=>tg?.openTelegramLink?tg.openTelegramLink(link):window.open(link);
-$('boost').onclick=()=>{let m='Stars booster jald ayega. Abhi koi payment mat karo.';tg?.showAlert?tg.showAlert(m):alert(m)};
+const fmt=n=>n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1).replace('.0','')+'K':Math.floor(n).toLocaleString();
+const today=()=>new Date().toDateString();
+
+const LEAGUES=[['🥉 Bronze',0],['🥈 Silver',5000],['🥇 Gold',25000],['💠 Platinum',100000],['💎 Diamond',500000],['🔷 Epic',2000000],['🟣 Legendary',10000000],['👑 Master',50000000],['🌟 Grandmaster',200000000],['🏆 Lord',1000000000],['🐹 Capy God',5000000000]];
+const CARDS=[
+ // Markets
+ ['fan','📣','Fan Token','Markets',100,10],['margin','📈','Margin Trading','Markets',1000,55],['defi','🔗','DeFi Staking','Markets',5000,260],['otc','🤝','OTC Desk','Markets',25000,1200],['etf','🏦','Capy ETF','Markets',120000,5400],
+ // PR & Team
+ ['smm','📱','SMM Team','PR & Team',150,12],['influencer','🤳','Influencers','PR & Team',1500,80],['ads','🎯','Ads Campaign','PR & Team',8000,400],['ceo','👔','CEO Office','PR & Team',40000,1900],['sponsor','🏟️','Stadium Sponsor','PR & Team',200000,9000],
+ // Legal
+ ['license','📜','Exchange License','Legal',2000,90],['audit','🔍','Security Audit','Legal',10000,480],['lawyer','⚖️','Legal Team','Legal',50000,2300],['insurance','🛡️','Insurance','Legal',250000,11000],
+ // Specials
+ ['snack','🍊','Orange Snacks','Specials',300,20],['spa','♨️','Capy Spa','Specials',3000,160],['racing','🏎️','Capy Racing','Specials',15000,720],['rocket','🚀','Moon Rocket','Specials',80000,3800],['island','🏝️','Capy Island','Specials',400000,18000],
+].map(([id,ic,name,cat,base,pph])=>({id,ic,name,cat,base,pph}));
+const TASKS=[
+ ['join','📢','Join Sarkari Job Alert channel','https://t.me/sarkarijobexamalertindia',5000],
+ ['bot','🤖','Open Coin Tap bot','https://t.me/coin_tap_india_bot',2000],
+ ['share','🔁','Share game with a friend',null,3000],
+ ['tap500','👆','Tap 500 times (total)',null,4000],
+ ['mine5','⛏️','Own 5 Mine cards (total levels)',null,6000],
+];
+let old={}; try{old=JSON.parse(localStorage.getItem('cti')||'{}')}catch(e){}
+let s; try{s=JSON.parse(localStorage.getItem('capy')||'null')}catch(e){}
+if(!s) s={bal:old.score||0,energy:old.energy??500,emax:500,multitap:1,cards:{},tasks:{},taps:0,last:Date.now(),daily:'',comboDay:'',comboDone:[],comboClaimed:'',refills:{day:'',n:0}};
+s.cards=s.cards||{};s.tasks=s.tasks||{};
+// offline profit (max 3h) + energy refill
+const pph=()=>CARDS.reduce((a,c)=>a+c.pph*(s.cards[c.id]||0),0);
+const perTap=()=>5*s.multitap;
+(function(){const sec=Math.max(0,(Date.now()-s.last)/1000);
+  const off=Math.floor(pph()*Math.min(sec,3*3600)/3600);
+  if(off>0){s.bal+=off;setTimeout(()=>toast('💤 While away you earned 🪙 '+fmt(off)),600)}
+  s.energy=Math.min(s.emax,s.energy+Math.floor(sec));})();
+// daily combo: 3 cards seeded by date
+function combo(){let seed=[...today()].reduce((a,c)=>a+c.charCodeAt(0)*7,13);const pool=[...CARDS];const out=[];
+  while(out.length<3){seed=(seed*9301+49297)%233280;out.push(pool.splice(seed%pool.length,1)[0].id)}return out}
+if(s.comboDay!==today()){s.comboDay=today();s.comboDone=[];s.comboClaimed=''}
+const COMBO=combo();
+function league(){let i=0;LEAGUES.forEach((l,j)=>{if(s.bal>=l[1])i=j});return i}
+function save(){s.last=Date.now();localStorage.setItem('capy',JSON.stringify(s))}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+function alertM(m){tg?.showAlert?tg.showAlert(m):toast(m)}
+
+let cat='Markets';
+function render(){
+  const li=league(),cur=LEAGUES[li],next=LEAGUES[li+1];
+  $('uname').textContent=tg?.initDataUnsafe?.user?.first_name||'Capybara CEO';
+  $('leagueTop').textContent=cur[0]+' ›';
+  $('bal').textContent=Math.floor(s.bal).toLocaleString();
+  document.querySelectorAll('.bal2').forEach(e=>e.textContent=fmt(s.bal));
+  $('pph').textContent=fmt(pph());document.querySelectorAll('.pph2').forEach(e=>e.textContent=fmt(pph()));
+  $('perTap').textContent=perTap();$('lvl').textContent=li+1;
+  $('lcur').textContent=cur[0];$('lnext').textContent=next?next[0]:'MAX';
+  $('toNext').textContent=next?fmt(next[1]-s.bal):'MAX';
+  $('lprog').style.width=next?Math.min(100,(s.bal-cur[1])/(next[1]-cur[1])*100)+'%':'100%';
+  $('energy').textContent=Math.floor(s.energy);$('emax').textContent=s.emax;
+  $('eprog').style.width=(s.energy/s.emax*100)+'%';
+  $('comboState').innerHTML=s.comboClaimed===today()?'✅ Combo claimed today. Come back tomorrow!'
+    :'Combo cards found: <b>'+s.comboDone.length+' / 3</b> '+(s.comboDone.length?'('+s.comboDone.map(id=>CARDS.find(c=>c.id===id).name).join(', ')+')':'');
+  renderCards();renderTasks();renderBoosts();renderBoard();save();
+}
+function renderCards(){
+  $('cats').innerHTML=['Markets','PR & Team','Legal','Specials'].map(c=>`<button class="${c===cat?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join('');
+  $('cards').innerHTML=CARDS.filter(c=>c.cat===cat).map(c=>{
+    const lv=s.cards[c.id]||0,cost=Math.floor(c.base*Math.pow(1.6,lv)),isCombo=COMBO.includes(c.id)&&s.comboClaimed!==today();
+    return `<div class="mine ${isCombo&&s.comboDone.includes(c.id)?'combo':''}">${isCombo&&s.comboDone.includes(c.id)?'<span class="badge">COMBO ✓</span>':''}
+    <div class="ic">${c.ic}</div><h4>${c.name}</h4>
+    <small>Profit/hour: <b style="color:#fff">+🪙 ${fmt(c.pph)}</b><br>Level ${lv}</small>
+    <button class="buy" ${s.bal<cost?'disabled':''} onclick="buy('${c.id}')">🪙 ${fmt(cost)}</button></div>`}).join('');
+}
+window.buy=id=>{const c=CARDS.find(x=>x.id===id),lv=s.cards[id]||0,cost=Math.floor(c.base*Math.pow(1.6,lv));
+  if(s.bal<cost)return; s.bal-=cost;s.cards[id]=lv+1;tg?.HapticFeedback?.notificationOccurred('success');
+  toast(c.ic+' '+c.name+' → Level '+(lv+1));
+  if(COMBO.includes(id)&&!s.comboDone.includes(id)){s.comboDone.push(id);
+    if(s.comboDone.length===3&&s.comboClaimed!==today()){s.comboClaimed=today();s.bal+=25000;setTimeout(()=>alertM('🎁 Daily combo complete! +🪙 25,000'),300)}}
+  render()};
+function taskReady(t){if(t[0]==='tap500')return s.taps>=500;if(t[0]==='mine5')return Object.values(s.cards).reduce((a,b)=>a+b,0)>=5;return true}
+function renderTasks(){
+  $('tasks').innerHTML=TASKS.map(t=>{const done=s.tasks[t[0]];
+    return `<div class="task"><div class="ic">${t[1]}</div><div><b>${t[2]}</b><small>+🪙 ${fmt(t[4])}${t[0]==='tap500'?' • '+Math.min(s.taps,500)+'/500':''}</small></div>
+    <button ${done||!taskReady(t)?'disabled':''} onclick="doTask('${t[0]}')">${done?'✓ Done':'Claim'}</button></div>`}).join('');
+  const claimed=s.daily===today();
+  $('dailyState').textContent=claimed?'✅ Claimed today. Come back tomorrow for more!':'Claim 🪙 2,500 free coins every day.';
+  $('dailyBtn').disabled=claimed;$('dailyBtn').textContent=claimed?'Claimed ✓':'Claim 🪙 2,500';
+}
+window.doTask=id=>{const t=TASKS.find(x=>x[0]===id);if(s.tasks[id]||!taskReady(t))return;
+  if(t[3]){tg?.openTelegramLink?tg.openTelegramLink(t[3]):window.open(t[3])}
+  if(id==='share')invite();
+  s.tasks[id]=1;s.bal+=t[4];toast('✅ +🪙 '+fmt(t[4]));render()};
+$('dailyBtn').onclick=()=>{if(s.daily===today())return;s.daily=today();s.bal+=2500;toast('📅 +🪙 2,500');render()};
+function renderBoosts(){
+  if(s.refills.day!==today())s.refills={day:today(),n:0};
+  const mtCost=Math.floor(1000*Math.pow(2,s.multitap-1)),enCost=Math.floor(1000*Math.pow(2,(s.emax-500)/500));
+  $('boosts').innerHTML=`
+  <div class="task"><div class="ic">👆</div><div><b>Multitap</b><small>+5 coins per tap • Level ${s.multitap}</small></div><button ${s.bal<mtCost?'disabled':''} onclick="buyBoost('mt')">🪙 ${fmt(mtCost)}</button></div>
+  <div class="task"><div class="ic">🔋</div><div><b>Energy limit</b><small>+500 max energy • now ${s.emax}</small></div><button ${s.bal<enCost?'disabled':''} onclick="buyBoost('en')">🪙 ${fmt(enCost)}</button></div>
+  <div class="task"><div class="ic">⚡</div><div><b>Full energy</b><small>Free refill • ${s.refills.n}/3 used today</small></div><button ${s.refills.n>=3?'disabled':''} onclick="buyBoost('fill')">Free</button></div>`;
+}
+window.buyBoost=k=>{if(k==='mt'){const c=Math.floor(1000*Math.pow(2,s.multitap-1));if(s.bal<c)return;s.bal-=c;s.multitap++}
+  if(k==='en'){const c=Math.floor(1000*Math.pow(2,(s.emax-500)/500));if(s.bal<c)return;s.bal-=c;s.emax+=500;s.energy+=500}
+  if(k==='fill'){if(s.refills.n>=3)return;s.refills.n++;s.energy=s.emax}
+  toast('🚀 Boost applied!');render()};
+function renderBoard(){const name=tg?.initDataUnsafe?.user?.first_name||'You';
+  const rows=[[name,s.bal],['Capy King',1250000],['Orange Fan',820000],['River Boss',410000]].sort((a,b)=>b[1]-a[1]);
+  $('board').innerHTML=rows.map(r=>`<li>${r[0]} — 🪙 ${fmt(r[1])}</li>`).join('')}
+$('capy').addEventListener('pointerdown',e=>{
+  if(s.energy<1){alertM('⚡ Energy khatam! Thodi der me refill hoga, ya Boost se free refill lo.');return}
+  s.energy--;s.taps++;s.bal+=perTap();tg?.HapticFeedback?.impactOccurred('light');
+  const f=document.createElement('div');f.className='float';f.textContent='+'+perTap();
+  f.style.left=(e.clientX-14)+'px';f.style.top=(e.clientY-30)+'px';document.body.appendChild(f);
+  setTimeout(()=>f.remove(),850);render()});
+setInterval(()=>{ // passive income + energy
+  s.bal+=pph()/3600; if(s.energy<s.emax)s.energy=Math.min(s.emax,s.energy+1);
+  $('bal').textContent=Math.floor(s.bal).toLocaleString();
+  $('energy').textContent=Math.floor(s.energy);$('eprog').style.width=(s.energy/s.emax*100)+'%';
+  if(Math.random()<.2)save();
+},1000);
+const uid=tg?.initDataUnsafe?.user?.id||'guest';
+const refUrl='https://t.me/coin_tap_india_bot?start=ref_'+uid;
+$('reflink').textContent=refUrl;
+function invite(){const link='https://t.me/share/url?url='+encodeURIComponent(refUrl)+'&text='+encodeURIComponent('🦫 Capybara Combat khelo mere saath! Tap karo, cards kharido, league me upar jao!');tg?.openTelegramLink?tg.openTelegramLink(link):window.open(link)}
+$('invite').onclick=invite;
+$('starsBtn').onclick=()=>alertM('⭐ Stars booster jald ayega. Abhi koi payment mat karo.');
+window.go=p=>{document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));render();window.scrollTo(0,0)};
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));
 render();
 </script></body></html>
